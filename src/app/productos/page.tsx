@@ -1,11 +1,20 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { categorias, productos, Categoria } from "@/data/productos";
 import ProductCard from "@/components/ProductCard";
 
 export default function ProductosPage() {
+  return (
+    <Suspense fallback={null}>
+      <ProductosContenido />
+    </Suspense>
+  );
+}
+
+function ProductosContenido() {
   const searchParams = useSearchParams();
   const categoriaActiva = searchParams.get("categoria") as Categoria | null;
 
