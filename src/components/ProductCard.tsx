@@ -24,15 +24,25 @@ export default function ProductCard({ producto }: { producto: Producto }) {
         <p className="text-sm text-neutral-500 line-clamp-2">
           {producto.resumen}
         </p>
-        <div className="mt-2 flex items-baseline gap-2">
-          <span className="text-lg font-bold text-blue-700">
-            {formatoPrecio(producto.precioOnline)}
-          </span>
-          <span className="text-xs text-neutral-400">pago online</span>
-        </div>
-        <div className="text-xs text-neutral-500">
-          Contraentrega: {formatoPrecio(producto.precioContraentrega)}
-        </div>
+        {producto.precioOnline === producto.precioContraentrega ? (
+          <div className="mt-2">
+            <span className="text-lg font-bold text-blue-700">
+              {formatoPrecio(producto.precioOnline)}
+            </span>
+          </div>
+        ) : (
+          <>
+            <div className="mt-2 flex items-baseline gap-2">
+              <span className="text-lg font-bold text-blue-700">
+                {formatoPrecio(producto.precioOnline)}
+              </span>
+              <span className="text-xs text-neutral-400">pago online</span>
+            </div>
+            <div className="text-xs text-neutral-500">
+              Contraentrega: {formatoPrecio(producto.precioContraentrega)}
+            </div>
+          </>
+        )}
       </div>
     </Link>
   );

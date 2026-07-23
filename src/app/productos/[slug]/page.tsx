@@ -48,23 +48,50 @@ export default async function ProductoPage({
           <p className="mt-2 text-neutral-500">{producto.resumen}</p>
 
           <div className="mt-5 rounded-xl border border-neutral-200 p-4 space-y-1">
-            <div className="flex items-baseline justify-between">
-              <span className="text-sm text-neutral-600">
-                Pago online (con regalo a elegir)
-              </span>
-              <span className="text-xl font-bold text-blue-700">
-                {formatoPrecio(producto.precioOnline)}
-              </span>
-            </div>
-            <div className="flex items-baseline justify-between">
-              <span className="text-sm text-neutral-600">
-                Contraentrega (abono $40.000 + resto al recibir)
-              </span>
-              <span className="text-lg font-semibold text-neutral-700">
-                {formatoPrecio(producto.precioContraentrega)}
-              </span>
-            </div>
+            {producto.precioOnline === producto.precioContraentrega ? (
+              <div className="flex items-baseline justify-between">
+                <span className="text-sm text-neutral-600">Precio</span>
+                <span className="text-xl font-bold text-blue-700">
+                  {formatoPrecio(producto.precioOnline)}
+                </span>
+              </div>
+            ) : (
+              <>
+                <div className="flex items-baseline justify-between">
+                  <span className="text-sm text-neutral-600">
+                    Pago online{producto.incluyeObsequio && " (con regalo a elegir)"}
+                  </span>
+                  <span className="text-xl font-bold text-blue-700">
+                    {formatoPrecio(producto.precioOnline)}
+                  </span>
+                </div>
+                <div className="flex items-baseline justify-between">
+                  <span className="text-sm text-neutral-600">
+                    Contraentrega (abono $40.000 + resto al recibir)
+                  </span>
+                  <span className="text-lg font-semibold text-neutral-700">
+                    {formatoPrecio(producto.precioContraentrega)}
+                  </span>
+                </div>
+              </>
+            )}
+            {producto.precioCombo2 && (
+              <div className="flex items-baseline justify-between pt-1 border-t border-neutral-100 mt-1">
+                <span className="text-sm text-neutral-600">
+                  Combo x2 unidades
+                </span>
+                <span className="text-lg font-semibold text-green-700">
+                  {formatoPrecio(producto.precioCombo2)}
+                </span>
+              </div>
+            )}
           </div>
+          {producto.precioCombo2 && (
+            <p className="mt-2 text-xs text-neutral-500">
+              ¿Quieres 2 unidades al precio de combo? Escríbenos por WhatsApp
+              para coordinarlo.
+            </p>
+          )}
 
           <ul className="mt-5 space-y-2">
             {producto.caracteristicas.map((c) => (

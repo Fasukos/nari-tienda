@@ -9,6 +9,7 @@ export interface ItemCarrito {
   imagen: string;
   precioOnline: number;
   precioContraentrega: number;
+  incluyeObsequio: boolean;
   cantidad: number;
 }
 
@@ -63,6 +64,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
           imagen: producto.imagen,
           precioOnline: producto.precioOnline,
           precioContraentrega: producto.precioContraentrega,
+          incluyeObsequio: producto.incluyeObsequio,
           cantidad: 1,
         },
       ];

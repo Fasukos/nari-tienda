@@ -48,6 +48,9 @@ export default function CheckoutPage() {
   const formularioValido =
     nombre.trim() && telefono.trim() && ciudad.trim() && direccion.trim();
 
+  const hayObsequio =
+    metodo === "online" && items.some((i) => i.incluyeObsequio);
+
   function confirmarPedido() {
     const lineas = items.map(
       (i) =>
@@ -66,12 +69,15 @@ export default function CheckoutPage() {
       `Método de pago: ${
         metodo === "online" ? "Pago online con tarjeta" : "Contraentrega (abono $40.000)"
       }`,
-      metodo === "contraentrega" ? "" : `Obsequio elegido: ${obsequio}`,
+      hayObsequio ? `Obsequio elegido: ${obsequio}` : "",
       "",
       `Nombre: ${nombre}`,
       `Teléfono: ${telefono}`,
       `Ciudad: ${ciudad}`,
       `Dirección: ${direccion}`,
+      metodo === "contraentrega"
+        ? "\nTe voy a enviar por aquí el comprobante de pago del abono de $40.000."
+        : "",
     ]
       .filter(Boolean)
       .join("\n");
@@ -179,7 +185,7 @@ export default function CheckoutPage() {
           </div>
         </div>
 
-        {metodo === "online" && (
+        {hayObsequio && (
           <div>
             <label className="block text-sm font-medium text-neutral-700 mb-1">
               Elige tu obsequio gratis
@@ -213,8 +219,10 @@ export default function CheckoutPage() {
           Confirmar pedido por WhatsApp
         </button>
         <p className="text-xs text-neutral-400 text-center">
-          Te llevaremos a WhatsApp con tu pedido ya armado para confirmarlo
-          con nosotros.
+          Te llevaremos a nuestro WhatsApp con tu pedido y tus datos ya
+          armados.
+          {metodo === "contraentrega" &&
+            " Ahí mismo nos envías el comprobante de pago del abono de $40.000 y coordinamos la entrega."}
         </p>
       </div>
     </div>
